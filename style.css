@@ -1,0 +1,234 @@
+/* --- 1. Global Reset & Theme (ปรับเป็น Dark Mode) --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Noto Sans Thai", sans-serif;
+}
+
+body {
+    background-color: #0b0e11; /* สีพื้นหลังแบบกระดานเทรด Binance */
+    color: #eaecef;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+}
+
+header {
+    position: relative;
+    padding: 80px 20px;
+    text-align: center;
+    background: #0b0e11;
+    /* เพิ่มเส้นแสงแนวนอนบางๆ ด้านล่าง */
+    border-bottom: 1px solid rgba(243, 186, 47, 0.2);
+    overflow: hidden;
+}
+
+/* สร้างวงแสง Glow ฟุ้งๆ ด้านหลังตัวหนังสือ */
+header::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(2, 192, 118, 0.15) 0%, rgba(11, 14, 17, 0) 70%);
+    z-index: 0;
+}
+
+header h1 {
+    position: relative;
+    z-index: 1;
+    font-size: 4rem;
+    font-weight: 900;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+    /* ไล่เฉดสีแบบ Metallic Chrome */
+    background: linear-gradient(
+        to bottom,
+        #ffffff 20%,
+        #f3ba2f 45%,
+        #f0b90b 55%,
+        #ffffff 80%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    /* เงาตัวอักษรให้ดูมีมิติ */
+    filter: drop-shadow(0 4px 10px rgba(243, 186, 47, 0.3));
+    margin-bottom: 20px;
+}
+
+header p {
+    position: relative;
+    z-index: 1;
+    color: #848e9c;
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    /* เพิ่มขีดเล็กๆ ข้างซ้ายและขวาของข้อความ */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+header p::before,
+header p::after {
+    content: "";
+    width: 40px;
+    height: 1px;
+    background: #474d57;
+}
+
+/* เอฟเฟกต์ตอนขยับเมาส์มาที่ Header */
+header:hover h1 {
+    filter: drop-shadow(0 0 15px rgba(243, 186, 47, 0.5));
+    transition: 0.5s ease;
+}
+
+/* --- 3. Main Layout --- */
+main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 320px); 
+    gap: 30px;
+    padding: 50px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    justify-content: center;
+}
+
+/* --- 4. Trading Card (Glassmorphism Dark) --- */
+article { /* ใน JS คุณสร้างเป็น tag article */
+    background: #1e2329;
+    border-radius: 20px;
+    padding: 35px 25px;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 1px solid #2b3139;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+article:hover {
+    transform: translateY(-8px);
+    border-color: #f3ba2f; /* เปลี่ยนขอบเป็นสีทองเวลา hover */
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+article img {
+    height: 70px;
+    width: auto;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+}
+
+article h2 {
+    font-size: 1.6rem;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+article p {
+    font-size: 0.9rem;
+    color: #848e9c;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+/* --- 5. Styled Button (Trading Green) --- */
+.open-btn {
+    background: #02c076; /* สีเขียวแบบกราฟขาขึ้น */
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 0;
+    font-size: 1rem;
+    font-weight: 600;
+    width: 100%;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.open-btn:hover {
+    background: #03a66d;
+    box-shadow: 0 0 15px rgba(2, 192, 118, 0.4);
+}
+
+/* --- 6. Overlay (Dark Premium Glass) --- */
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+}
+
+.overlay-box {
+    background: #1e2329;
+    padding: 40px;
+    border-radius: 24px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    border: 1px solid #474d57;
+}
+
+#overlayLogo {
+    max-width: 120px;
+    margin-bottom: 20px;
+}
+
+#overlayTitle {
+    color: #fff;
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+#overlayDesc {
+    color: #848e9c;
+    margin-bottom: 30px;
+}
+
+#overlayLink {
+    display: inline-block;
+    color: #f3ba2f;
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 20px;
+    border-bottom: 1px dashed #f3ba2f;
+}
+
+#closeBtn {
+    background: #474d57;
+    color: #eaecef;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: 600;
+}
+
+#closeBtn:hover {
+    background: #5d6673;
+}
+
+/* --- 7. Footer --- */
+footer {
+    text-align: center;
+    padding: 40px;
+    color: #474d57;
+    font-size: 0.85rem;
+    border-top: 1px solid #2b3139;
+}
